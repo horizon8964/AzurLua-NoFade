@@ -1,5 +1,5 @@
-# AzurLua-NoFade 0.1.1
+# AzurLua-NoFade 0.1.2
 
-启用后关闭自机俯视和近距离虚化，保留原有碰撞和其他角色行为；停用恢复原参数。
+修复宿舍人物近距离仍会虚化。仅在宿舍内调整人物遮挡层，保留物理碰撞，退出宿舍或停用时恢复原值。兼容相机切换、外部参数修改和 Unity LayerMask 装箱。已通过回归测试与实际宿舍验证。
 
-Download `camera.nofade-0.1.1.zip`, then import it in AzurLua Mod Manager. This release contains only this mod. Author: horizon8964; MIT.
+下载 camera.nofade-0.1.2.zip，在 AzurLua 0.2.19+ 的在线模组页面更新，或导入新 ZIP。启用状态和配置保留。

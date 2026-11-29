@@ -3,11 +3,12 @@ local api={}
 -- NPC fade, physical collision and skill/story fade channels are separate.
 api.values={void_distance=-1,hide_distance=-2,void_start_angle=-180,void_max_angle=-181,
  void_start_angle_mount=-180,void_max_angle_mount=-181}
-function api.new(game,alive,identity)
+function api.new(game,alive,identity,values)
+ values=values or api.values
  local records={}
  local function restore_one(record)
   if not alive(record.object) then return end
-  for field,value in pairs(api.values) do
+  for field,value in pairs(values) do
    if game.get(record.object,field)==value then game.set(record.object,field,record.original[field]) end
   end
  end
@@ -19,10 +20,10 @@ function api.new(game,alive,identity)
      local id=identity(object);local record=records[id]
      if not record or not alive(record.object) then
       record={object=object,original={}}
-      for field in pairs(api.values) do record.original[field]=game.get(object,field) end
+      for field in pairs(values) do record.original[field]=game.get(object,field) end
       records[id]=record
      end
-     for field,value in pairs(api.values) do
+     for field,value in pairs(values) do
       local current=game.get(object,field)
       if current~=value then record.original[field]=current;game.set(object,field,value) end
      end

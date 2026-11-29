@@ -1,11 +1,11 @@
 import pathlib,subprocess,time
 import os
 loader=pathlib.Path(os.environ["AZURLUA_LOADER_ROOT"]).resolve()
-project=pathlib.Path(__file__).resolve().parents[1]
+project=loader
 root=project/'build'/('nofade-tests-'+str(time.time_ns()))
 (root/'runtime').mkdir(parents=True);(root/'mods/probe').mkdir(parents=True)
 (root/'runtime/bootstrap.lua').write_bytes((loader/'runtime/bootstrap.lua').read_bytes())
-(root/'mods/probe/guard.lua').write_bytes((project/'mod/guard.lua').read_bytes())
+(root/'mods/probe/guard.lua').write_bytes((pathlib.Path(__file__).resolve().parents[1]/'mod/guard.lua').read_bytes())
 (root/'mods/probe/mod.ini').write_text('[mod]\napi=azlua1\nid=probe\nname=No-fade regression\nentry=main.lua\nenabled=true\n',encoding='utf8')
 (root/'mods/probe/main.lua').write_text("""
 local api=require('guard')

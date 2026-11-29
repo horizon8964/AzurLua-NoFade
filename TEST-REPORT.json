@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "version": "0.1.2",
+  "result": "PASS",
+  "tests": [
+    "fade thresholds and physical collision isolation",
+    "dorm entry/exit and boxed LayerMask equality",
+    "external writes, teardown, reused IDs and repeated enable/disable",
+    "user confirmed dorm character no longer fades"
+  ],
+  "compatibility": "Windows x64; Chinese game client; other clients and character-specific component granularity unverified"
+}
